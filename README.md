@@ -30,7 +30,7 @@ Model and effort are chosen per tool: DeepSeek `off / low / high / max`, Claude 
 * The outside AI is given **DSH's own summarization directive** (the engine's final message), not a paraphrase, so the required layout is identical.
 * Before it is accepted the result is checked: every required `## ` section is present and in order, it is shorter than the conversation, and it does not read like a refusal. Chatty prefaces and code fences are stripped.
 * If anything fails (not installed, not signed in, timeout, content refused, bad layout) **the main model writes the checkpoint instead**, so compaction never gets stuck. The outcome is saved to `last_compaction.json` and shown in the monitor tab.
-* Reasoning blocks are never sent, and obvious credentials (`sk-…`, `Bearer …`, `api_key=…`) are masked.
+* Reasoning blocks are never sent, and obvious credentials are masked: `sk-…`, GitHub / AWS / Google / Hugging Face / Slack tokens, JWTs, `Bearer …`, private-key blocks, passwords inside URLs, and `NAME=value` where the name ends in KEY, SECRET, TOKEN, PASSWORD and the like (`npm test` runs the cases).
 
 ### Things to know
 
@@ -118,7 +118,7 @@ MIT
 * 交給外部 AI 的是 **DSH 引擎自己的摘要指令原文**（引擎送出的最後一則訊息），不是改寫過的版本，所以要求的格式完全相同。
 * 收到結果後會先驗證才採用：每個必要的 `## ` 章節都在且順序正確、比原對話短、讀起來不像拒絕回答。多餘的開場白與程式碼圍欄會被去掉。
 * 任何一步失敗（沒安裝、沒登入、逾時、內容被拒絕、格式不對）都**改由主模型來寫檢查點**，壓縮不會卡住。結果記在 `last_compaction.json`，並顯示在監控分頁。
-* 思考區塊絕不外傳，明顯的金鑰（`sk-…`、`Bearer …`、`api_key=…`）會被遮蔽。
+* 思考區塊絕不外傳，明顯的金鑰會被遮蔽：`sk-…`、GitHub／AWS／Google／Hugging Face／Slack 權杖、JWT、`Bearer …`、私鑰區塊、網址裡的密碼，以及名稱結尾是 KEY、SECRET、TOKEN、PASSWORD 等的 `名稱=值`（`npm test` 跑測試案例）。
 
 ### 注意事項
 

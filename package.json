@@ -5,6 +5,9 @@
   "type": "module",
   "license": "MIT",
   "main": "lib/index.js",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\""
+  },
   "exports": {
     ".": "./lib/index.js",
     "./package.json": "./package.json"
