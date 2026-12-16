@@ -1,6 +1,6 @@
 {
   "name": "dsh-compaction-outsource",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "DeepSeek Harness (DSH) plugin: let agy, DeepSeek, Claude or Codex write the compaction checkpoint instead of a slow local model. Switchable live, off by default, usage-logged.",
   "type": "module",
   "license": "MIT",
